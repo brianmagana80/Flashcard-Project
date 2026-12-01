@@ -79,8 +79,13 @@ def study(category):
 
 @app.route('/add_questions', methods=['GET','POST'])
 def add_questions():
-    
-    create_flashcard(question, answer, category)    
+    #TODO: need request form 
+    if request.method == 'POST':
+        question = request.form['question']
+        answer = request.form['answer']
+        category = request.form['category']
+        
+        create_flashcard(question, answer, category)
     return render_template('add_questions.html')
 
 if __name__ == '__main__':

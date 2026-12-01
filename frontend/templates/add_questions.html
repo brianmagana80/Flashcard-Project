@@ -1,3 +1,14 @@
-<p>Type question: </p> 
-<p>Type answer:</p> 
-<p>Type category:</p>
+<p> <a href="{{ url_for('home') }}">Back to Home</a> </p>
+
+<form method="POST">
+  <label for="question">Question:</label>
+  <input type="text" id="question" name="question" required>
+
+  <label for="answer">Answer:</label>
+  <input type="text" id="answer" name="answer" required>
+
+  <label for="category">Category:</label>
+  <input type="text" id="category" name="category" required>
+
+  <button type="submit">Submit</button>
+</form>
