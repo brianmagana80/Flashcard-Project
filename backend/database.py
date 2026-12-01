@@ -54,7 +54,7 @@ def insert_history(question_id, attempt_result):
     mydb.commit()
     
     
-def statistics(): # number of questions, correct, incorrect, accuracy, then once session is over trunctate the table
+def statistics_per_question(): 
     print("\n===== Per Question Statistics =====")
     mycursor.execute("""
                 SELECT question_id, COUNT(*) AS attempts,
@@ -66,8 +66,7 @@ def statistics(): # number of questions, correct, incorrect, accuracy, then once
     for row in table:
         print(f'Question_ID {row[0]}: {row[1]} attempts, {row[2]} correct attempts, {(row[2] / row[1]) * 100:.2f}% accuracy')        
     
-    """Above is the statistics for each question, below is the overall statistics for the session"""
-
+def statistics_overall():
     mycursor.execute("""SELECT COUNT(attempt_id) AS attempts FROM history""")
     total_attempts = mycursor.fetchone()[0] #grab sum of rows with a value in the first column
     
@@ -79,12 +78,16 @@ def statistics(): # number of questions, correct, incorrect, accuracy, then once
         overall_accuracy = (correct / total_attempts) * 100
     else:
         overall_accuracy = 0  
-          
-    print("\n===== Overall Statistics =====")
-    print(f'Total Attempts: {total_attempts}')
-    print(f'Total Correct: {correct}')
-    print(f'Total Incorrect: {incorrect}')
-    print(f'Overall Accuracy: {overall_accuracy:.2f}%')
+    
+     
+    # print("\n===== Overall Statistics =====")
+    # print(f'Total Attempts: {total_attempts}')
+    # print(f'Total Correct: {correct}')
+    # print(f'Total Incorrect: {incorrect}')
+    # print(f'Overall Accuracy: {overall_accuracy:.2f}%')
+    
+    #Returning data to Flask below
+    return total_attempts, correct, incorrect, overall_accuracy
     
 
 
@@ -93,10 +96,7 @@ def truncate_history():
     mydb.commit()
     
     
-def create_flashcard():
-    question = input("Enter a question: ")
-    answer = input("Enter the answer: ")
-    category = input("Enter the category: ")
+def create_flashcard(question, answer, category):
     
     mycursor.execute("""INSERT INTO questions (question, answer, category) 
                      VALUES (%s, %s, %s)""", (question, answer, category))

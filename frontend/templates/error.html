@@ -1,0 +1,6 @@
+{%if not_enough_questions%} 
+    <h1>{{message}}</h1>
+    <p>Click <a href="{{ url_for('add_questions') }}">here</a> to add more questions to this category.</p>
+{%else%}
+    <h1>{{message}}</h1>
+{%endif%}

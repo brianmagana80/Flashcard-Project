@@ -5,22 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My App</title>
 </head>
-<body>
-    <h1>StudyBuddy</h1>
+    <body>
+        <h1>StudyBuddy</h1>
 
+        {% if message %}
+        {{ message }}
 
-        <form method="POST">
-            <select name="category" >
-                {% for category in categories %}
-                    <option value="{{category}}">
-                            {{category}}
-                    </option>
-                {% endfor %}
-            
-            </select>
+        {% endif %}
+            <form method="POST">
+                <select name="category" >
+                    {% for category in categories %}
+                        <option value="{{category}}">
+                                {{category}}
+                        </option>
+                    {% endfor %}
+                
+                </select>
 
-            <button type="submit">Submit</button>
-        </form>
+                <button type="submit">Submit</button>
+            </form>
 
-</body>
+    </body>
 </html>

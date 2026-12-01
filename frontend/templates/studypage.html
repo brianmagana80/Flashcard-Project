@@ -8,11 +8,10 @@
 <body>
     <p>Study page | <a href="{{ url_for('home') }}">Home</a></p>
 
-    <p>Click below to go back to the home page</p>
     
 
 
-    <h1>Question {{question_index_number}}: {{ questions[question_index_number][1] }}</h1>
+    <h1>Question {{question_index_number+1}}: {{ questions[question_index_number][1] }}</h1>
     <form method="POST">
 
     {% if result %}

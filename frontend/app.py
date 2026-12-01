@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, redirect, url_for
-from backend.database import get_questions, select_categories
+from backend.database import get_questions, select_categories, statistics_overall, statistics_per_question, create_flashcard
 import random
 
 app = Flask(__name__)
@@ -16,6 +16,10 @@ def home():
     # select category
     if request.method == "POST":
         selected_category = request.form["category"]
+        
+        if len(get_questions(selected_category)) < 4:
+            not_enough_questions = True
+            return render_template('error.html',message="This category must contain at least 4 questions.", not_enough_questions=not_enough_questions)
         
         return redirect(url_for('study', category=selected_category))
     return render_template('homepage.html', categories=select_categories())
@@ -50,7 +54,8 @@ def study(category):
 
     # no questions left, so the quiz is over
     if question_index_number >= len(questions):
-        return render_template('finished.html', category=category)
+        total_attempts, questions_correct, questions_incorrect, accuracy = statistics_overall()
+        return render_template('finished.html', category=category, total_attempts=total_attempts, questions_correct=questions_correct, questions_incorrect=questions_incorrect, accuracy=accuracy)
     
     current_question = questions[question_index_number]
     correct_answer = current_question[2]
@@ -72,6 +77,11 @@ def study(category):
     
     return render_template('studypage.html', questions=questions, answer_choices=answer_choices, result=result, category=category, question_index_number=question_index_number)
 
+@app.route('/add_questions', methods=['GET','POST'])
+def add_questions():
+    
+    create_flashcard(question, answer, category)    
+    return render_template('add_questions.html')
 
 if __name__ == '__main__':
     app.run(debug=True)
