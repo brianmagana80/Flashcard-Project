@@ -102,7 +102,11 @@ def create_flashcard(question, answer, category):
                      VALUES (%s, %s, %s)""", (question, answer, category))
     mydb.commit()
     
-
+def delete_flashcard(select_question_id):
+    mycursor.execute("""DELETE FROM questions WHERE question_id = %s""", (select_question_id,))
+    mydb.commit()
+    
+    
 #select categories
 def select_categories():
     mycursor.execute("SELECT DISTINCT category FROM questions")

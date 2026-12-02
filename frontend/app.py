@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, redirect, url_for
-from backend.database import get_questions, select_categories, statistics_overall, statistics_per_question, create_flashcard
+from backend.database import get_questions, select_categories, statistics_overall, statistics_per_question, create_flashcard, delete_flashcard
 import random
 
 app = Flask(__name__)
@@ -79,7 +79,6 @@ def study(category):
 
 @app.route('/add_questions', methods=['GET','POST'])
 def add_questions():
-    #TODO: need request form 
     if request.method == 'POST':
         question = request.form['question']
         answer = request.form['answer']
@@ -87,6 +86,20 @@ def add_questions():
         
         create_flashcard(question, answer, category)
     return render_template('add_questions.html')
+
+
+@app.route('/remove_questions', methods=['GET','POST'])
+def remove_questions():
+    if request.method == 'POST':
+        question_id = request.form['question_id']
+        
+        delete_flashcard(question_id)
+    return render_template('remove_questions.html')
+        #remove question based on question_id
+
+# @app.route('edit_question', methods=['GET','POST'])
+
+
 
 if __name__ == '__main__':
     app.run(debug=True)
