@@ -1,12 +1,26 @@
 <h1>Congratulations! You completed all questions for {{category}}</h1>
 
-<h1>Stats</h1>
-<h2>
-    <ol>
-        <p>- Questions attempted: {{total_attempts}}</p>
-        <p>- Questions correct: {{questions_correct}}</p>
-        <p>- Questions incorrect: {{questions_incorrect}}</p>
-        <p>- Overall Accuracy: {{accuracy|round(2)}}% </p>
+<p><a href="{{ url_for('home') }}">Home</a></p>
 
-    </ol>
-    </h2>
+<h1>Overall Statistics</h1>
+<ul>
+    <li>Questions Attempted: {{ total_attempts }}</li>
+    <li>Questions Correct: {{ questions_correct }}</li>
+    <li>Questions Incorrect: {{ questions_incorrect }}</li>
+    <li>Overall Accuracy: {{ accuracy|round(2) }}%</li>
+</ul>
+
+<form method="POST">
+    <button
+        type="submit"
+        name="reset_statistics"
+        value="1"
+        onclick="return confirm('Are you sure you want to reset your statistics?')">
+        Reset Statistics
+    </button>
+
+    {% if reset_statistics %}
+        <h2>Statistics have been reset.</h2>
+    {% endif %}
+</form>
+

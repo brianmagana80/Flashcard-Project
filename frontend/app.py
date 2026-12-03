@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, redirect, url_for
-from backend.database import get_questions, select_categories, statistics_overall, statistics_per_question, create_flashcard, delete_flashcard
+from backend.database import get_questions, select_categories, statistics_overall, truncate_history, create_flashcard, delete_flashcard, insert_history
 import random
 
 app = Flask(__name__)
@@ -36,6 +36,23 @@ def study(category):
     result = None
 
     if request.method == "POST":
+        if "reset_statistics" in request.form:
+            truncate_history()
+
+            total_attempts = 0
+            questions_correct = 0
+            questions_incorrect = 0
+            accuracy = 0
+
+            return render_template(
+                'finished.html',
+                category=category,
+                total_attempts=total_attempts,
+                questions_correct=questions_correct,
+                questions_incorrect=questions_incorrect,
+                accuracy=accuracy,
+                reset_statistics=True
+            )
         # the question that is currently on screen (comes from the hidden input in studypage.html)
         question_index_number = int(request.form["question_number_index"])
 
@@ -45,8 +62,10 @@ def study(category):
             #correct or incorrect logic
             if user_answer == questions[question_index_number][2]:
                 result = "Correct!"
+                insert_history(questions[question_index_number][0], "Y")
             else:
                 result = "Incorrect!"
+                insert_history(questions[question_index_number][0], "N")
 
         # "next" is the name of the Next button in studypage.html. This only exists if the Next button was clicked.
         elif "next" in request.form:
@@ -79,26 +98,28 @@ def study(category):
 
 @app.route('/add_questions', methods=['GET','POST'])
 def add_questions():
+    
+    message = None
     if request.method == 'POST':
         question = request.form['question']
         answer = request.form['answer']
         category = request.form['category']
         
+        message = "Question added successfully!"
         create_flashcard(question, answer, category)
-    return render_template('add_questions.html')
+    return render_template('add_questions.html', message=message)
 
 
 @app.route('/remove_questions', methods=['GET','POST'])
 def remove_questions():
+    
+    message = None
     if request.method == 'POST':
         question_id = request.form['question_id']
         
+        message = "Question removed successfully!"
         delete_flashcard(question_id)
-    return render_template('remove_questions.html')
-        #remove question based on question_id
-
-# @app.route('edit_question', methods=['GET','POST'])
-
+    return render_template('remove_questions.html', message=message)
 
 
 if __name__ == '__main__':

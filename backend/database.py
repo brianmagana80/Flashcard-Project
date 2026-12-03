@@ -54,18 +54,17 @@ def insert_history(question_id, attempt_result):
     mydb.commit()
     
     
-def statistics_per_question(): 
-    print("\n===== Per Question Statistics =====")
+def statistics_per_question():
+
     mycursor.execute("""
-                SELECT question_id, COUNT(*) AS attempts,
-                SUM(correct = 'Y') AS correct_attempts
-                FROM history
-                GROUP BY question_id;
-                                """)
-    table = mycursor.fetchall()
-    for row in table:
-        print(f'Question_ID {row[0]}: {row[1]} attempts, {row[2]} correct attempts, {(row[2] / row[1]) * 100:.2f}% accuracy')        
-    
+        SELECT question_id,
+               COUNT(*) AS attempts,
+               SUM(correct = 'Y') AS correct_attempts
+        FROM history
+        GROUP BY question_id;
+    """)
+    return mycursor.fetchall()
+
 def statistics_overall():
     mycursor.execute("""SELECT COUNT(attempt_id) AS attempts FROM history""")
     total_attempts = mycursor.fetchone()[0] #grab sum of rows with a value in the first column

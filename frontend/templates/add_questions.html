@@ -1,4 +1,4 @@
-<p> <a href="{{ url_for('home') }}">Back to Home</a> </p>
+<p> <a href="{{ url_for('home') }}">Home</a> </p>
 
 <form method="POST">
   <label for="question">Question:</label>
@@ -11,4 +11,8 @@
   <input type="text" id="category" name="category" required>
 
   <button type="submit">Submit</button>
+
+  {% if message %}
+    <p>{{ message }}</p>
+  {% endif %}
 </form>
