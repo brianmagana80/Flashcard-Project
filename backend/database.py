@@ -113,3 +113,13 @@ def select_categories():
     for i in mycursor.fetchall():
         categories.append(i[0])
     return categories
+
+
+def get_all_questions():
+    mycursor.execute("""
+        SELECT question_id, question, category
+        FROM questions
+        ORDER BY category;
+    """)
+
+    return mycursor.fetchall()

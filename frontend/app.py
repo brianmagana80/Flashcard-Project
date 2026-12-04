@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, redirect, url_for
-from backend.database import get_questions, select_categories, statistics_overall, truncate_history, create_flashcard, delete_flashcard, insert_history
+from backend.database import get_questions, select_categories, statistics_overall, truncate_history, create_flashcard, delete_flashcard, insert_history, get_all_questions
 import random
 
 app = Flask(__name__)
@@ -124,17 +124,20 @@ def add_questions():
                            message=message)
 
 
-@app.route('/remove_questions', methods=['GET','POST'])
+@app.route('/remove_questions', methods=['GET', 'POST'])
 def remove_questions():
-    
+
     message = None
     if request.method == 'POST':
         question_id = request.form['question_id']
-        
-        message = "Question removed successfully!"
         delete_flashcard(question_id)
-    return render_template('remove_questions.html',
-                           message=message)
+        message = "Question removed successfully!"
+
+    return render_template(
+        'remove_questions.html',
+        message=message,
+        questions=get_all_questions()
+    )
 
 
 if __name__ == '__main__':
